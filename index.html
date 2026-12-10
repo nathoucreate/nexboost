@@ -41,6 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet"></noscript>
     <script>try{if(localStorage.getItem('nexboost-theme')==='dark')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+    <script>(function(d){var m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('saison')})(new Date())</script>
     <script>if(matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('hero-anim')</script>
 <link rel="stylesheet" href="css/style.css?v=avis1">
 <style>
@@ -316,6 +317,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-in .v4-hero-btns { transition-delay: 0.48s; }
 .hero-in .v4-hero-trust { transition-delay: 0.58s; }
 .hero-in .v4-scroll-cue { opacity: 1; transition: opacity 0.6s ease 0.9s; }
+
+/* ─── Saison des fêtes (du 1er décembre au 6 janvier) ───
+   Le <head> pose .saison sur <html> pendant la période, avant le premier
+   rendu : pas de saut de mise en page, et tout disparaît seul ensuite.
+   Bandeau plein en haut, façon boutique ; il remonte hors de l'écran dès
+   qu'on fait défiler (la nav reprend sa place). */
+.fetes-bandeau { display: none; }
+.saison .fetes-bandeau {
+  display: flex; align-items: center; justify-content: center;
+  position: absolute; left: 0; right: 0; top: -38px; height: 38px;
+  padding: 0 16px; background: var(--accent-dark); color: #fff;
+  font-size: 0.85rem; font-weight: 500; text-align: center; line-height: 1.3;
+}
+.fetes-bandeau a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; white-space: nowrap; }
+.fetes-bandeau a:hover { text-decoration-thickness: 2px; }
+.saison .nav { top: 38px; transition: top 0.35s var(--ease), background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s; }
+.saison .nav.scrolled { top: 0; }
+.saison .v4-hero { padding-top: calc(var(--nav-h) + 58px); }
+.fetes-court { display: none; }
+@media (max-width: 600px) {
+  .saison .fetes-bandeau { font-size: 0.8rem; }
+  .fetes-long { display: none; }
+  .fetes-court { display: inline; }
+  .saison .v4-hero { padding-top: calc(var(--nav-h) + 48px); }
+}
+
+/* Guirlande guinguette : câble sombre, ampoules à filament blanc chaud. */
+.guirlande { display: none; }
+.saison .guirlande {
+  display: block; position: absolute; left: 0; right: 0;
+  top: calc(var(--nav-h) + 30px); height: 40px; pointer-events: none; z-index: 1;
+}
+.guirlande svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.guirlande path { fill: none; stroke: #2a2a33; stroke-width: 1.5; }
+.ampoule {
+  position: absolute; width: 9px; height: 12px; margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+  background: radial-gradient(circle at 50% 60%, #fff8e1 0 25%, #ffd98a 60%, #f2b44f 100%);
+  box-shadow: 0 0 14px 3px rgba(255, 196, 92, 0.45);
+}
+.ampoule::before {
+  content: ''; position: absolute; top: -4px; left: 2px;
+  width: 5px; height: 4px; border-radius: 1px; background: #2a2a33;
+}
+.ampoule.faible { animation: vacille 5s ease-in-out infinite; }
+@keyframes vacille { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: 0.6; } 53% { opacity: 1; } }
+/* thème sombre : câble plus clair pour rester visible */
+:root:not([data-theme="light"]) .guirlande path { stroke: #5a5a6e; }
+:root:not([data-theme="light"]) .ampoule::before { background: #5a5a6e; }
+[data-theme="light"] .ampoule { box-shadow: 0 0 10px 2px rgba(242, 180, 79, 0.4); }
+@media (max-width: 900px) { .saison .guirlande { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ampoule.faible { animation: none; } }
 /* Les nappes de couleur s'arrêtent quand le hero n'est plus à l'écran */
 .v4-hero.au-repos .v4-aurora,
 .v4-hero.au-repos .v4-scroll-line { animation-play-state: paused; }
@@ -379,6 +432,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ═══ NAVIGATION ═══ -->
 <header>
 <nav class="nav" id="nav" aria-label="Navigation principale">
+  <p class="fetes-bandeau">
+    <span class="fetes-long">Bonnes fêtes ! Un devis demandé avant le 31 décembre, et on attaque votre projet dès janvier.</span>
+    <span class="fetes-court">Bonnes fêtes ! Votre projet lancé en janvier.</span>
+    <a href="#contact" data-demande="un projet à lancer en janvier"><span class="fetes-long">Demander mon devis</span><span class="fetes-court">Devis</span></a>
+  </p>
+  <script>
+  // Du 1er au 6 janvier, « avant le 31 décembre » n'a plus de sens
+  if (new Date().getMonth() === 0) {
+    document.querySelector('.fetes-bandeau > .fetes-long').textContent = 'Bonne année ! Un devis demandé cette semaine, et on attaque votre projet dans la foulée.';
+    document.querySelector('.fetes-bandeau > .fetes-court').textContent = 'Bonne année ! Lancez votre projet maintenant.';
+  }
+  </script>
   <div class="nav-inner">
     <a href="#accueil" class="logo" title="NexBoost — Agence marketing digital Valenciennes">
         <img src="assets/logo nexboost.svg" width="500" height="500" alt="NexBoost — Agence marketing digital Valenciennes" class="logo-img" fetchpriority="high">
@@ -416,6 +481,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="v4-aurora v4-aurora--1" aria-hidden="true"></div>
   <div class="v4-aurora v4-aurora--2" aria-hidden="true"></div>
   <div class="v4-aurora v4-aurora--3" aria-hidden="true"></div>
+  <div class="guirlande" id="guirlande" aria-hidden="true"></div>
+  <script>
+  (function () {
+    var g = document.getElementById('guirlande');
+    if (!document.documentElement.classList.contains('saison') || innerWidth <= 900) return;
+    // Deux festons, des ampoules espacées régulièrement ; une sur sept vacille
+    var festons = 2, parFeston = 9, creux = 22, chemin = '', html = '', n = 0;
+    for (var f = 0; f < festons; f++) {
+      var x0 = f / festons * 100, x1 = (f + 1) / festons * 100;
+      chemin += 'M' + x0 + ' 0 Q' + (x0 + x1) / 2 + ' ' + creux * 2 + ' ' + x1 + ' 0 ';
+      for (var k = 1; k <= parFeston; k++) {
+        var t = k / (parFeston + 1), x = x0 + t * (x1 - x0), y = 4 * t * (1 - t) * creux;
+        html += '<span class="ampoule' + (n % 7 === 3 ? ' faible' : '') + '" style="left:' + x.toFixed(2) + '%;top:' + (y + 3).toFixed(1) + 'px"></span>';
+        n++;
+      }
+    }
+    g.innerHTML = '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="' + chemin + '" vector-effect="non-scaling-stroke"/></svg>' + html;
+  })();
+  </script>
   <div class="v4-hero-inner" id="v4HeroInner">
     <h1 class="v4-h1">
       <span class="v4-line"><span class="v4-line-inner">Vos clients vous cherchent.</span></span>
