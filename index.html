@@ -485,11 +485,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 /* Guirlande guinguette : câble sombre, ampoules à filament blanc chaud. */
 .guirlande { display: none; }
-/* accrochée sous la barre de navigation : elle reste visible en défilant */
+/* Élément fixe placé juste sous la barre de navigation (et non à l'intérieur :
+   Safari sur iPhone coupe ce qui dépasse d'une barre floutée). Il suit la
+   barre quand le bandeau des fêtes remonte. */
 .saison .guirlande {
-  display: block; position: absolute; left: 0; right: 0;
-  top: 100%; height: 30px; pointer-events: none;
+  display: block; position: fixed; left: 0; right: 0; z-index: 99;
+  top: calc(var(--nav-h) + 38px); height: 30px; pointer-events: none;
+  transition: top 0.35s var(--ease);
 }
+.saison .nav.scrolled + .guirlande { top: var(--nav-h); }
 .guirlande svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .guirlande path { fill: none; stroke: #2a2a33; stroke-width: 1.5; }
 .ampoule {
@@ -607,6 +611,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </button>
     </div>
   </div>
+</nav>
   <div class="guirlande" id="guirlande" aria-hidden="true"></div>
   <script>
   (function () {
@@ -627,7 +632,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     g.innerHTML = '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="' + chemin + '" vector-effect="non-scaling-stroke"/></svg>' + html;
   })();
   </script>
-</nav>
 </header>
 
 <main>
