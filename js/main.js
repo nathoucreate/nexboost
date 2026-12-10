@@ -215,6 +215,47 @@ contactForm.addEventListener('submit', function(e) {
     });
 });
 
+// ═══════════════════════════════════════
+//  DEMANDE DE RAPPEL (nom + téléphone)
+// ═══════════════════════════════════════
+const rappelForm = document.getElementById('rappelForm');
+if (rappelForm) {
+  const etat = document.getElementById('rappelEtat');
+  rappelForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (rappelForm.dataset.envoi === '1') return;
+    const nom = rappelForm.querySelector('[name="nom"]');
+    const tel = rappelForm.querySelector('[name="tel"]');
+    const chiffres = tel.value.replace(/\D/g, '');
+    nom.classList.toggle('error', !nom.value.trim());
+    tel.classList.toggle('error', chiffres.length < 10);
+    if (!nom.value.trim() || chiffres.length < 10) {
+      etat.textContent = !nom.value.trim() ? 'Indiquez votre nom.' : 'Indiquez un numéro à 10 chiffres.';
+      return;
+    }
+    const bouton = rappelForm.querySelector('button');
+    rappelForm.dataset.envoi = '1';
+    bouton.disabled = true;
+    etat.textContent = 'Envoi en cours…';
+    envoyerFormulaire({
+      _subject: '[nexboost.fr] Demande de rappel de ' + nom.value.trim(),
+      'Provenance': "Demande de rappel, page d'accueil de nexboost.fr",
+      'Nom': nom.value.trim(),
+      'Téléphone': tel.value.trim()
+    })
+      .then(() => {
+        rappelForm.classList.add('envoye');
+        etat.textContent = "C'est noté, " + nom.value.trim() + ". On vous rappelle dans la journée (lun.–ven., 9 h–18 h).";
+        if (window.dataLayer) window.dataLayer.push({ event: 'demande_rappel_envoyee' });
+      })
+      .catch(() => {
+        etat.innerHTML = "L'envoi n'a pas abouti. Réessayez, ou appelez directement le <a href=\"tel:+33788845343\">07 88 84 53 43</a>.";
+      })
+      .finally(() => { rappelForm.dataset.envoi = ''; bouton.disabled = false; });
+  });
+  rappelForm.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { i.classList.remove('error'); etat.textContent = ''; }));
+}
+
 // Remove error on input
 document.querySelectorAll('.form-group input, .form-group textarea').forEach(field => {
   field.addEventListener('input', () => {
