@@ -485,15 +485,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 /* Guirlande guinguette : câble sombre, ampoules à filament blanc chaud. */
 .guirlande { display: none; }
-/* Élément fixe placé juste sous la barre de navigation (et non à l'intérieur :
-   Safari sur iPhone coupe ce qui dépasse d'une barre floutée). Il suit la
-   barre quand le bandeau des fêtes remonte. */
+/* Posée en haut du hero, juste sous la barre : elle part avec la page quand
+   on fait défiler (choix de Nathan, comme la première version). */
 .saison .guirlande {
-  display: block; position: fixed; left: 0; right: 0; z-index: 99;
+  display: block; position: absolute; left: 0; right: 0; z-index: 1;
   top: calc(var(--nav-h) + 38px); height: 30px; pointer-events: none;
-  transition: top 0.35s var(--ease);
 }
-.saison .nav.scrolled + .guirlande { top: var(--nav-h); }
 .guirlande svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .guirlande path { fill: none; stroke: #2a2a33; stroke-width: 1.5; }
 .ampoule {
@@ -612,6 +609,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </nav>
+</header>
+
+<main>
+
+<!-- ═══ HERO V4 ═══ -->
+<section class="v4-hero" id="accueil">
+  <div class="v4-hero-glow" id="v4Glow"></div>
+  <div class="v4-aurora v4-aurora--1" aria-hidden="true"></div>
+  <div class="v4-aurora v4-aurora--2" aria-hidden="true"></div>
+  <div class="v4-aurora v4-aurora--3" aria-hidden="true"></div>
   <div class="guirlande" id="guirlande" aria-hidden="true"></div>
   <script>
   (function () {
@@ -632,16 +639,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     g.innerHTML = '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="' + chemin + '" vector-effect="non-scaling-stroke"/></svg>' + html;
   })();
   </script>
-</header>
-
-<main>
-
-<!-- ═══ HERO V4 ═══ -->
-<section class="v4-hero" id="accueil">
-  <div class="v4-hero-glow" id="v4Glow"></div>
-  <div class="v4-aurora v4-aurora--1" aria-hidden="true"></div>
-  <div class="v4-aurora v4-aurora--2" aria-hidden="true"></div>
-  <div class="v4-aurora v4-aurora--3" aria-hidden="true"></div>
   <div class="v4-hero-inner" id="v4HeroInner">
     <h1 class="v4-h1">
       <span class="v4-line"><span class="v4-line-inner">Vos clients vous cherchent.</span></span>
