@@ -411,6 +411,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .saison .footer-fetes { display: inline; color: var(--text-secondary); }
 .saison .footer-fait { display: none; }
 
+/* Pied de page de l'accueil : plus serré, logo recadré.
+   Le SVG du logo fait 500 × 500 avec le mot au milieu (x 57→443, y 222→278) :
+   on l'affiche dans une fenêtre à sa taille réelle, sinon il paraît minuscule. */
+.contact { padding-bottom: 72px; }
+.footer { padding: 44px 0 24px; }
+.footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.1fr; gap: 32px 40px; margin-bottom: 28px; align-items: start; }
+.footer-brand .logo { position: relative; width: 210px; height: 31px; overflow: hidden; margin: 2px 0 16px; }
+.footer-brand .logo-img { position: absolute; width: 272px; height: 272px; max-width: none; left: -31px; top: -121px; }
+.footer-brand p { max-width: 320px; margin: 0; }
+.footer-col h3 { margin: 4px 0 14px; }
+.footer-col ul { gap: 4px; margin: 0; padding: 0; }
+.footer-col li { line-height: 1.5; }
+.footer-col a, .footer-info { display: inline-block; padding: 3px 0; font-size: 0.86rem; }
+.footer-col a.footer-tel { font-size: 1.1rem; padding-top: 0; }
+.footer-socials { margin-top: 12px; }
+.footer-bottom { padding-top: 18px; }
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .footer-col:last-child { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+}
+@media (max-width: 900px) { .footer { padding-bottom: 96px; } }
+
 /* Badge Google du pied de page (accueil seulement) */
 .avis-carte {
   display: inline-flex; flex-direction: column; margin: 20px 0 8px; min-width: 250px;
