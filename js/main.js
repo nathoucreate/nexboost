@@ -118,11 +118,14 @@ document.querySelectorAll('[data-demande]').forEach(lien => {
 
 // ═══════════════════════════════════════
 //  ENVOI DES FORMULAIRES
-//  Tout part directement vers contact@nexboost.fr par FormSubmit. On n'ouvre
-//  JAMAIS la messagerie du visiteur : si l'envoi échoue, on le dit dans le
-//  formulaire, le texte saisi est conservé et le numéro de téléphone est proposé.
+//  Tout part directement vers contact@nexboost.fr. D'abord par /api/contact
+//  (mail mis en page aux couleurs NexBoost) ; si cet envoi échoue, repli
+//  automatique sur FormSubmit : aucune demande perdue. On n'ouvre JAMAIS la
+//  messagerie du visiteur : si tout échoue, on le dit dans le formulaire, le
+//  texte saisi est conservé et le numéro de téléphone est proposé.
 // ═══════════════════════════════════════
-function envoyerFormulaire(champs) {
+const NB_DEBUT = Date.now();
+function envoyerFormSubmit(champs) {
   const formData = new FormData();
   Object.entries(champs).forEach(([k, v]) => formData.append(k, v));
   formData.append('_captcha', 'false');
@@ -134,6 +137,20 @@ function envoyerFormulaire(champs) {
   })
     .then(res => { if (!res.ok) throw new Error('FormSubmit ' + res.status); return res.json(); })
     .then(data => { if (data.success !== 'true' && data.success !== true) throw new Error('Envoi non confirmé'); });
+}
+function envoyerFormulaire(champs, donnees) {
+  if (!donnees) return envoyerFormSubmit(champs);
+  return fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(Object.assign({ duree: Date.now() - NB_DEBUT }, donnees))
+  })
+    .then(res => { if (!res.ok) throw new Error('API ' + res.status); return res.json(); })
+    .then(data => { if (!data || data.ok !== true) throw new Error('API non confirmée'); })
+    .catch(err => {
+      console.warn('[NexBoost] Envoi direct impossible, repli FormSubmit :', err && err.message);
+      return envoyerFormSubmit(champs);
+    });
 }
 
 // ═══════════════════════════════════════
@@ -190,7 +207,7 @@ contactForm.addEventListener('submit', function(e) {
     'Téléphone': phone,
     'Entreprise': company,
     'Message': message
-  })
+  }, { type: 'contact', nom: name, email: email, telephone: phone === 'Non renseigné' ? '' : phone, entreprise: company === 'Non renseignée' ? '' : company, message: message })
     .then(() => {
       contactFormInner.style.display = 'none';
       contactSuccess.classList.add('visible');
@@ -242,7 +259,7 @@ if (rappelForm) {
       'Provenance': "Demande de rappel, page d'accueil de nexboost.fr",
       'Nom': nom.value.trim(),
       'Téléphone': tel.value.trim()
-    })
+    }, { type: 'rappel', nom: nom.value.trim(), telephone: tel.value.trim() })
       .then(() => {
         rappelForm.classList.add('envoye');
         etat.textContent = "C'est noté, " + nom.value.trim() + ". On vous rappelle dans la journée (lun.–ven., 9 h–18 h).";

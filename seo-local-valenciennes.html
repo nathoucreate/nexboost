@@ -776,6 +776,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   // Formulaire de diagnostic : FormSubmit en AJAX, repli sur l'e-mail si l'envoi échoue
   (function(){
+    var slvDebut=Date.now();
     var f=document.getElementById('slvForm');
     if(!f) return;
     var mailOk=function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
@@ -805,9 +806,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       e2.append('Téléphone',d.get('phone').trim()||'Non renseigné');
       e2.append('Activité et ville',d.get('company').trim());
       e2.append('Lien ou message',d.get('message').trim()||'Non renseigné');
-      fetch('https://formsubmit.co/ajax/contact@nexboost.fr',{method:'POST',body:e2,headers:{'Accept':'application/json'}})
+      // D'abord l'envoi direct (mail aux couleurs NexBoost), repli FormSubmit s'il échoue
+      var formSubmit=function(){ return fetch('https://formsubmit.co/ajax/contact@nexboost.fr',{method:'POST',body:e2,headers:{'Accept':'application/json'}})
         .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-        .then(function(j){ if(j.success!==true && j.success!=='true') throw 0; f.classList.add('envoye'); if(window.dataLayer) dataLayer.push({event:'diagnostic_seo_envoye'}); })
+        .then(function(j){ if(j.success!==true && j.success!=='true') throw 0; }); };
+      fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+          type:'diagnostic', duree:Date.now()-slvDebut, nom:nom, email:d.get('email').trim(), telephone:d.get('phone').trim(),
+          entreprise:d.get('company').trim(), message:d.get('message').trim() })})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(j){ if(!j || j.ok!==true) throw 0; })
+        .catch(formSubmit)
+        .then(function(){ f.classList.add('envoye'); if(window.dataLayer) dataLayer.push({event:'diagnostic_seo_envoye'}); })
         .catch(function(){ erreur.hidden=false; })
         .then(function(){ f.dataset.envoi=''; bouton.disabled=false; bouton.style.opacity=''; });
     });
