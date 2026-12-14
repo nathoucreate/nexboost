@@ -7,9 +7,9 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Une seule voix pour les titres, celle de l'accueil : Syne en 800,
+  /* Une seule voix pour les titres, celle de l'accueil (Schibsted Grotesk) ; Syne en 800,
      très large, se lisait mal dès que le titre faisait deux lignes. */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   /* ~75 signes par ligne en 17 px : la longueur qui se lit sans fatigue
      (les articles faisaient 95 signes par ligne en 15 px). */
   --mesure: 41rem;
@@ -352,4 +352,13 @@ body .blog-article :is(.blog-meta, .blog-article-meta) {
 
 @media print {
   .blog-nav, .sommaire, .sommaire-cote, .partager, .a-lire, .lecture-barre { display: none !important; }
+}
+
+/* Citations : police manuscrite d'accent, comme sur l'accueil (14/12/2026) */
+:root { --font-serif: 'Instrument Serif', Georgia, serif; }
+.blog-pull, .blog-article blockquote, .article-body blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
