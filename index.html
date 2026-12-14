@@ -38,8 +38,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>try{if(localStorage.getItem('nexboost-theme')==='dark')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
     <script>(function(d){var m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('saison')})(new Date())</script>
     <script>if(matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('hero-anim')</script>
@@ -97,23 +97,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   position: relative; z-index: 2; text-align: center; max-width: 880px;
 }
 .v4-h1 {
-  font-family: 'Space Grotesk', var(--font-display);
+  font-family: var(--font-display);
   font-size: clamp(2.4rem, 5.8vw, 4.6rem);
   font-weight: 700; color: var(--text);
-  letter-spacing: -0.04em; line-height: 1.06; margin-bottom: 22px;
+  letter-spacing: -0.035em; line-height: 1.06; margin-bottom: 22px;
 }
 .v4-h1 .v4-line { display: block; overflow: hidden; }
 .v4-h1 .v4-line-inner { display: inline-block; }
 .v4-h1 .v4-serif {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400; font-style: italic;
-  background: linear-gradient(100deg, #818cf8 0%, #c084fc 35%, #22d3ee 70%, #818cf8 100%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  animation: v4Shimmer 3.2s cubic-bezier(0.16,1,0.3,1) 0.4s 1 both;
+  /* Même police que le reste du titre, simplement en violet uni (14/12) */
+  color: var(--accent-light);
 }
-@keyframes v4Shimmer { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .v4-h1 .v4-serif { animation: none; } }
 
 /* CTA principal : halo pulsé + balayage lumineux */
@@ -242,7 +236,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 .v4-service-tag {
   display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto;
-  font-family: 'Space Grotesk', var(--font-display);
+  font-family: var(--font-display);
   font-size: 0.85rem; font-weight: 600; letter-spacing: -0.01em;
   color: var(--text-secondary); text-decoration: none; white-space: nowrap;
   padding: 10px 18px; border-radius: 100px;
@@ -483,41 +477,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .saison .v4-hero { padding-top: calc(var(--nav-h) + 66px); }
 }
 
-/* Guirlande guinguette : câble sombre, ampoules à filament blanc chaud. */
-.guirlande { display: none; }
-/* Posée en haut du hero, juste sous la barre : elle part avec la page quand
-   on fait défiler (choix de Nathan, comme la première version). */
-.saison .guirlande {
-  display: block; position: absolute; left: 0; right: 0; z-index: 1;
-  top: calc(var(--nav-h) + 38px); height: 30px; pointer-events: none;
-}
-.guirlande svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.guirlande path { fill: none; stroke: #2a2a33; stroke-width: 1.5; }
-.ampoule {
-  position: absolute; width: 8px; height: 11px; margin-left: -4px;
-  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
-  background: radial-gradient(circle at 50% 60%, #fff8e1 0 25%, #ffd98a 60%, #f2b44f 100%);
-  box-shadow: 0 0 14px 3px rgba(255, 196, 92, 0.45);
-}
-.ampoule::before {
-  content: ''; position: absolute; top: -4px; left: 2px;
-  width: 5px; height: 4px; border-radius: 1px; background: #2a2a33;
-}
-.ampoule.faible { animation: vacille 5s ease-in-out infinite; }
-@keyframes vacille { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: 0.6; } 53% { opacity: 1; } }
-/* thème sombre : câble plus clair pour rester visible */
-:root:not([data-theme="light"]) .guirlande path { stroke: #5a5a6e; }
-:root:not([data-theme="light"]) .ampoule::before { background: #5a5a6e; }
-[data-theme="light"] .ampoule { box-shadow: 0 0 10px 2px rgba(242, 180, 79, 0.4); }
-@media (prefers-reduced-motion: reduce) { .ampoule.faible { animation: none; } }
 /* Les nappes de couleur s'arrêtent quand le hero n'est plus à l'écran */
 .v4-hero.au-repos .v4-aurora,
 .v4-hero.au-repos .v4-scroll-line { animation-play-state: paused; }
 
 /* ─── Harmonisation de la page d'accueil ───
-   Une seule voix pour les titres : celle du hero (Space Grotesk). Syne en
+   Une seule police pour toute la page : Schibsted Grotesk (14/12). Syne en
    800, très large, rendait les titres de section difficiles à lire. */
-:root { --font-display: 'Space Grotesk', 'Syne', sans-serif; }
+:root { --font: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif; --font-display: 'Schibsted Grotesk', system-ui, sans-serif; }
 .section-title {
   font-size: clamp(1.7rem, 3.4vw, 2.5rem);
   font-weight: 700;
@@ -555,6 +522,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      c'est un écran presque blanc entre deux blocs. */
   .services, .story, .process, .faq, .contact { padding: 72px 0; }
   .abos { padding: 112px 0 120px; }
+}
+
+/* ─── Page unifiée (14/12/2026) ───────────────────────────────────────
+   Une seule page, une seule façon de faire : même fond partout, même
+   respiration entre les sections, titres alignés à gauche sur la même
+   colonne, une seule animation d'apparition. Et rien de coûteux à
+   recalculer pendant le défilement (grain plein écran, halos floutés,
+   nappes animées, flou derrière la barre). */
+
+/* 1. Le défilement : on retire tout ce qui se repeint à chaque image */
+.noise { display: none; }
+.services::after, .process::after, .faq::after, .story::after,
+.contact-wrapper::before, .cta-banner-inner::before { display: none; }
+.v4-aurora { display: none; }
+.v4-hero-glow { filter: none; will-change: auto; }
+.nav.scrolled {
+  background: var(--bg);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.v4-progress { width: 100%; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+html { scroll-padding-top: calc(var(--nav-h) + 16px); }
+
+/* 2. Un seul fond, une seule respiration, un filet entre deux sections */
+.services, .reals, .story, .process, .devis, .abos, .faq, .contact {
+  padding: 112px 0; background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.abos-wave { display: none; }
+.abos { overflow: visible; }
+.cta-banner { padding: 0 0 112px; }
+.process { border-top: 1px solid var(--border); }
+@media (max-width: 600px) {
+  .services, .reals, .story, .process, .devis, .abos, .faq, .contact { padding: 72px 0; }
+  .cta-banner { padding: 0 0 72px; }
+}
+
+/* 3. Une seule colonne de lecture : têtes de section alignées à gauche */
+.section-center { text-align: left; max-width: 680px; }
+.section-center .section-subtitle { margin: 0; }
+.section-subtitle { max-width: 560px; font-size: 0.98rem; }
+.reals-tete { max-width: 680px; }
+.services-grid, .etapes { margin-top: 48px; }
+.faq-grid { max-width: none; margin-left: 0; }
+.abos-note { text-align: left; }
+.abos-credits { margin-left: 0; margin-right: 0; }
+
+/* 4. Une seule animation d'apparition, la même partout */
+.reveal-left.masque, .reveal-right.masque, .reveal-scale.masque { transform: translateY(14px); }
+
+/* 5. Bande d'appel : couleur pleine, texte à gauche, bouton à droite */
+:root .cta-banner .cta-banner-inner {
+  background: var(--accent-dark);
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 12px 40px; text-align: left; padding: 44px 48px;
+}
+.cta-banner-inner h2 { margin: 0; grid-column: 1; }
+.cta-banner-inner p { margin: 0; grid-column: 1; max-width: 520px; }
+.cta-banner-inner .btn { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 700px) {
+  .cta-banner-inner { grid-template-columns: 1fr; padding: 32px 24px; }
+  .cta-banner-inner .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
 }
 </style>
 </head>
@@ -619,26 +647,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="v4-aurora v4-aurora--1" aria-hidden="true"></div>
   <div class="v4-aurora v4-aurora--2" aria-hidden="true"></div>
   <div class="v4-aurora v4-aurora--3" aria-hidden="true"></div>
-  <div class="guirlande" id="guirlande" aria-hidden="true"></div>
-  <script>
-  (function () {
-    var g = document.getElementById('guirlande');
-    if (!document.documentElement.classList.contains('saison')) return;
-    // Festons réguliers ; une ampoule sur sept vacille
-    var mobile = innerWidth <= 700;
-    var festons = mobile ? 2 : 3, parFeston = mobile ? 6 : 8, creux = mobile ? 10 : 14, chemin = '', html = '', n = 0;
-    for (var f = 0; f < festons; f++) {
-      var x0 = f / festons * 100, x1 = (f + 1) / festons * 100;
-      chemin += 'M' + x0 + ' 0 Q' + (x0 + x1) / 2 + ' ' + creux * 2 + ' ' + x1 + ' 0 ';
-      for (var k = 1; k <= parFeston; k++) {
-        var t = k / (parFeston + 1), x = x0 + t * (x1 - x0), y = 4 * t * (1 - t) * creux;
-        html += '<span class="ampoule' + (n % 7 === 3 ? ' faible' : '') + '" style="left:' + x.toFixed(2) + '%;top:' + (y + 3).toFixed(1) + 'px"></span>';
-        n++;
-      }
-    }
-    g.innerHTML = '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="' + chemin + '" vector-effect="non-scaling-stroke"/></svg>' + html;
-  })();
-  </script>
   <div class="v4-hero-inner" id="v4HeroInner">
     <h1 class="v4-h1">
       <span class="v4-line"><span class="v4-line-inner">Vos clients vous cherchent.</span></span>
@@ -678,7 +686,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="services" id="services">
   <div class="container">
     <div class="section-center reveal">
-      <h2 class="section-title">Tout ce qu'il faut pour être<br>visible et attractif en ligne</h2>
+      <h2 class="section-title">Tout ce qu'il faut pour être visible et attractif en ligne</h2>
       <p class="section-subtitle">Pas besoin de tout comprendre au digital. On vous accompagne de A à Z, avec des solutions claires et adaptées à votre activité.</p>
     </div>
     <div class="services-grid">
@@ -739,7 +747,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="reals" id="realisations">
   <div class="container">
     <div class="reals-tete reveal">
-      <h2 class="section-title">Quelques sites conçus<br>pour des commerces d'ici</h2>
+      <h2 class="section-title">Quelques sites conçus pour des commerces d'ici</h2>
       <p class="section-subtitle">Chaque site part du métier : ce que le client vient chercher, et ce qu'il doit pouvoir faire en deux clics. Seul CS Plomberie est en ligne pour l'instant ; les trois autres sont des maquettes.</p>
     </div>
     <div class="reals-grille">
@@ -794,7 +802,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="process" id="process">
   <div class="container">
     <div class="section-center reveal">
-      <h2 class="section-title">De votre idée à vos premiers clients<br>en 4 étapes simples</h2>
+      <h2 class="section-title">De votre idée à vos premiers clients en 4 étapes simples</h2>
       <p class="section-subtitle">Pas besoin de comprendre le digital. Vous nous parlez de votre métier, on s'occupe de tout le reste.</p>
     </div>
     <ol class="etapes">
@@ -914,7 +922,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </svg>
   <div class="container">
     <div class="section-center reveal">
-      <h2 class="section-title">Après la mise en ligne,<br>votre site continue d'avancer</h2>
+      <h2 class="section-title">Après la mise en ligne, votre site continue d'avancer</h2>
       <p class="section-subtitle">Chaque formule comprend l'hébergement, la sécurité, les sauvegardes et les mises à jour techniques. Ce qui change de l'une à l'autre, c'est le nombre de modifications que l'on fait pour vous chaque mois.</p>
     </div>
 
@@ -1177,6 +1185,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="https://www.linkedin.com/in/nathan-lepretre" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
+          <a href="https://www.facebook.com/profile.php?id=61597331160239" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.8v4h2.3V22.4H14V12.5h3.3l.4-4z"/></svg>
+          </a>
         </div>
       </div>
       <nav class="footer-col" aria-label="Navigation pied de page">
@@ -1225,10 +1236,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function(){
   // Barre de progression de lecture
+  // Barre de lecture et fondu du hero : un seul calcul par image, et
+  // uniquement des propriétés que la carte graphique gère seule
+  // (transform, opacity), jamais la largeur qui recalcule la mise en page.
   var prog = document.getElementById('v4Progress');
+  var heroInner = document.getElementById('v4HeroInner');
+  var enAttente = false;
+  function majDefilement(){
+    enAttente = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog && max > 0) prog.style.transform = 'scaleX(' + (y / max).toFixed(4) + ')';
+    if (heroInner && y < window.innerHeight * 1.2) {
+      var p2 = Math.min(y / (window.innerHeight * 0.8), 1);
+      heroInner.style.opacity = (1 - p2 * 0.85).toFixed(3);
+    }
+  }
   window.addEventListener('scroll', function(){
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    if(max > 0) prog.style.width = (window.scrollY / max * 100) + '%';
+    if (!enAttente) { enAttente = true; requestAnimationFrame(majDefilement); }
   }, {passive:true});
 
   // Entrée du hero : le seul moment chorégraphié de la page. Le titre monte
@@ -1243,15 +1267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   }
 
-  // Le hero s'efface doucement quand on descend ; sans flou, pour que le
-  // texte reste net tant qu'on peut le lire.
-  var heroInner = document.getElementById('v4HeroInner');
   var hero = document.querySelector('.v4-hero');
-  window.addEventListener('scroll', function(){
-    if(!heroInner) return;
-    var p2 = Math.min(window.scrollY / (window.innerHeight * 0.8), 1);
-    heroInner.style.opacity = (1 - p2 * 0.85).toFixed(3);
-  }, {passive:true});
 
   // Les nappes de couleur du fond tournent en boucle : on les arrête quand
   // le hero est hors de l'écran, inutile de les calculer pour rien.
@@ -1283,7 +1299,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   "logo": "https://nexboost.fr/assets/favicon.svg",
   "founder": { "@type": "Person", "@id": "https://nexboost.fr/#nathan", "name": "Nathan Leprêtre", "jobTitle": "Fondateur de NexBoost", "image": "https://nexboost.fr/assets/nathan.webp", "url": "https://nexboost.fr/a-propos.html", "sameAs": ["https://nathanlepretre.fr", "https://www.linkedin.com/in/nathan-lepretre"] },
   "knowsAbout": ["Marketing digital", "SEO local", "Référencement naturel", "AEO (Answer Engine Optimization)", "GEO (Generative Engine Optimization)", "Référencement IA", "Optimisation pour ChatGPT et Gemini", "Création de site web", "Google Business Profile", "Community management", "Identité visuelle", "Photo et vidéo par drone"],
-  "sameAs": ["https://www.linkedin.com/in/nathan-lepretre", "https://nathanlepretre.fr"],
+  "sameAs": ["https://www.linkedin.com/in/nathan-lepretre", "https://www.facebook.com/profile.php?id=61597331160239", "https://nathanlepretre.fr"],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Valenciennes",
